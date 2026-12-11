@@ -36,13 +36,17 @@ if (url.indexOf("/My3App/banner") >= 0) {
       for (var i = 0; i < o.length; i++) walk(o[i]);
       return;
     }
+    if (o.type === "IS_TRAVEL_AI_DISABLED") {
+      o.value = "Y";
+      flags++;
+    }
     if (o.type === "TRAVEL_AI_LIST") {
       o.value = [];
       flags++;
     }
     for (var k in o) walk(o[k]);
   })(j);
-  console.log("THREE_AILIST cleared=" + flags);
+  console.log("THREE_AI flags=" + flags);
 }
 
 $done({ body: JSON.stringify(j) });
